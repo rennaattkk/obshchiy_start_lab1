@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перевод средств — Общий старт</title>
+    <style>
+    #demo-result { display: none; }
+    #demo-result:target { display: block; }
+</style>
+</head>
+<body>
+    <header>
+        <p><strong>Общий старт</strong></p>
+        <nav aria-label="Основная навигация">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="detail.html">О проекте</a>
+            <a href="collection.html">Мои инвестиции</a>
+            <a href="checkout.html" aria-current="page">Перевод средств</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Перевод средств</h1>
+        <p>Проект «Свет в пути»</p>
+
+        <form action="checkout.html#demo-result" method="get">
+            <fieldset>
+                <legend>Данные перевода</legend>
+
+                <p>
+                    <label for="amount">Сумма перевода, ₽</label><br>
+                    <input type="number" id="amount" name="amount"
+                           min="100" max="50000" step="1" placeholder="От 100 ₽" required>
+                </p>
+
+                <p>
+                    <label for="card">Карта для списания</label><br>
+                    <select id="card" name="card" required>
+                        <option value="">Выберите тестовую карту</option>
+                        <option value="demo-1248">Тестовая карта •••• 1248</option>
+                        <option value="demo-7603">Тестовая карта •••• 7603</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="email">Электронная почта</label><br>
+                    <input type="email" id="email" name="email"
+                           placeholder="demo@example.com" maxlength="120" required>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Вознаграждение</legend>
+
+                <p>
+                    <input type="radio" id="reward-none" name="reward" value="none" required>
+                    <label for="reward-none">Без вознаграждения</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="reward-thanks" name="reward" value="thanks">
+                    <label for="reward-thanks">Благодарность от команды</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="anonymous" name="anonymous" value="yes">
+                    <label for="anonymous">Сделать вклад анонимным</label>
+                </p>
+
+                <p>
+                    <label for="comment">Комментарий для команды</label><br>
+                    <textarea id="comment" name="comment" rows="4" maxlength="300"></textarea>
+                </p>
+            </fieldset>
+
+            <p><button type="submit">Проверить данные перевода</button></p>
+        </form>
+
+        <p id="demo-result">Данные прошли проверку. Списание средств не производится.</p>
+    </main>
+
+    <footer>
+        <p>© 2026 «Общий старт»</p>
+    </footer>
+</body>
+</html>
