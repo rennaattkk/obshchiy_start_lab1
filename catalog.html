@@ -4,51 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог — Общий старт</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
-<body>
-    <header>
-        <p><strong>Общий старт</strong></p>
-        <nav aria-label="Основная навигация">
-            <a href="index.html">Главная</a>
-            <a href="catalog.html" aria-current="page">Каталог</a>
-            <a href="detail.html">О проекте</a>
-            <a href="collection.html">Мои инвестиции</a>
-            <a href="checkout.html">Перевод средств</a>
+<body class="page">
+    <header class="site-header">
+        <p class="site-header__brand">Общий старт</p>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+            <a class="site-nav__link" href="index.html">Главная</a>
+            <a class="site-nav__link site-nav__link--current"
+               href="catalog.html" aria-current="page">Каталог</a>
+            <a class="site-nav__link" href="detail.html">О проекте</a>
+            <a class="site-nav__link" href="collection.html">Мои инвестиции</a>
+            <a class="site-nav__link" href="checkout.html">Перевод средств</a>
         </nav>
     </header>
 
-    <main>
-        <h1>Каталог проектов</h1>
+    <main class="page__content catalog">
+        <h1 class="page__title">Каталог проектов</h1>
 
-        <article>
-            <img src="images/lantern.jpg" alt="Походный фонарь с солнечной панелью">
-            <h2>Свет в пути</h2>
+        <article class="catalog__card project-card">
+            <div class="project-card__media">
+                <img class="project-card__image" src="images/lantern.jpg"
+                     alt="Походный фонарь с солнечной панелью">
+            </div>
+            <h2 class="project-card__title">Свет в пути</h2>
             <p>Походный фонарь с солнечной панелью.</p>
             <p>Собрано 180 000 ₽ из 300 000 ₽.</p>
-            <progress value="180000" max="300000" aria-label="Сбор проекта «Свет в пути»"></progress>
-            <p><a href="detail.html">Подробнее о проекте</a></p>
+            <progress class="project-card__progress" value="180000" max="300000"
+                      aria-label="Сбор проекта «Свет в пути»"></progress>
+            <a class="project-card__action" href="detail.html">Подробнее о проекте</a>
         </article>
 
-        <article>
-            <img src="images/workshop.jpg" alt="Верстак с инструментами для ремонта">
-            <h2>Открытая мастерская</h2>
+        <article class="catalog__card project-card">
+            <div class="project-card__media">
+                <img class="project-card__image" src="images/workshop.jpg"
+                     alt="Верстак с инструментами для ремонта">
+            </div>
+            <h2 class="project-card__title">Открытая мастерская</h2>
             <p>Инструменты для ремонта вещей.</p>
             <p>Собрано 95 000 ₽ из 150 000 ₽.</p>
-            <progress value="95000" max="150000" aria-label="Сбор проекта «Открытая мастерская»"></progress>
+            <progress class="project-card__progress" value="95000" max="150000"
+                      aria-label="Сбор проекта «Открытая мастерская»"></progress>
         </article>
 
-        <article>
-            <img src="images/seeds.jpg" alt="Зелень в горшках на подоконнике">
-            <h2>Городские семена</h2>
+        <article class="catalog__card project-card">
+            <div class="project-card__media">
+                <img class="project-card__image" src="images/seeds.jpg"
+                     alt="Зелень в горшках на подоконнике">
+                <span class="project-card__badge">Сбор завершён</span>
+            </div>
+            <h2 class="project-card__title">Городские семена</h2>
             <p>Наборы для выращивания зелени.</p>
-            <p>Собрано 44 000 ₽ из 80 000 ₽.</p>
-            <progress value="44000" max="80000" aria-label="Сбор проекта «Городские семена»"></progress>
+            <p>Собрано 80 000 ₽ из 80 000 ₽.</p>
+            <progress class="project-card__progress" value="80000" max="80000"
+                      aria-label="Сбор проекта «Городские семена»"></progress>
         </article>
     </main>
 
-    <footer>
-        <p>© 2026 «Общий старт»</p>
+    <footer class="page__footer">
+        © 2026 «Общий старт»
     </footer>
 </body>
 </html>
