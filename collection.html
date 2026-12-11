@@ -4,74 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мои инвестиции — Общий старт</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
-<body>
-    <header>
-        <p><strong>Общий старт</strong></p>
-        <nav aria-label="Основная навигация">
-            <a href="index.html">Главная</a>
-            <a href="catalog.html">Каталог</a>
-            <a href="detail.html">О проекте</a>
-            <a href="collection.html" aria-current="page">Мои инвестиции</a>
-            <a href="checkout.html">Перевод средств</a>
+<body class="page">
+    <header class="site-header">
+        <p class="site-header__brand">Общий старт</p>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+            <a class="site-nav__link" href="index.html">Главная</a>
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+            <a class="site-nav__link" href="detail.html">О проекте</a>
+            <a class="site-nav__link site-nav__link--current"
+               href="collection.html" aria-current="page">Мои инвестиции</a>
+            <a class="site-nav__link" href="checkout.html">Перевод средств</a>
         </nav>
     </header>
 
-    <main>
-        <h1>Мои инвестиции</h1>
+    <main class="page__content investments">
+        <h1 class="page__title">Мои инвестиции</h1>
         <p>История взносов и статусы вознаграждений.</p>
 
-        <table>
-            <caption>Поддержанные проекты</caption>
-            <colgroup span="1"></colgroup>
-            <colgroup span="2"></colgroup>
-            <colgroup span="1"></colgroup>
-
-            <thead>
-                <tr>
-                    <th rowspan="2" scope="col">Название стартапа</th>
-                    <th colspan="2" scope="colgroup">Транзакция</th>
-                    <th rowspan="2" scope="col">Статус вознаграждения</th>
-                </tr>
-                <tr>
-                    <th scope="col">Сумма вложения</th>
-                    <th scope="col">Дата транзакции</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <th scope="row">Свет в пути</th>
-                    <td>1 500 ₽</td>
-                    <td><time datetime="2026-11-20">20.11.2026</time></td>
-                    <td>Ожидается завершение сбора</td>
-                </tr>
-                <tr>
-                    <th scope="row">Открытая мастерская</th>
-                    <td>800 ₽</td>
-                    <td><time datetime="2026-11-22">22.11.2026</time></td>
-                    <td>К отправке после запуска</td>
-                </tr>
-                <tr>
-                    <th scope="row">Городские семена</th>
-                    <td>1 200 ₽</td>
-                    <td><time datetime="2026-11-25">25.11.2026</time></td>
-                    <td>Вознаграждение готовится</td>
-                </tr>
-            </tbody>
-
-            <tfoot>
-                <tr>
-                    <th colspan="3" scope="row">Всего вложено</th>
-                    <td>3 500 ₽</td>
-                </tr>
-            </tfoot>
-        </table>
+        <div class="investments__table-wrap" role="region"
+             aria-label="История взносов" tabindex="0">
+            <table class="investment-table">
+                <caption class="investment-table__caption">Поддержанные проекты</caption>
+                <colgroup span="1"></colgroup>
+                <colgroup span="2"></colgroup>
+                <colgroup span="1"></colgroup>
+                <thead class="investment-table__summary">
+                    <tr>
+                        <th class="investment-table__cell" rowspan="2" scope="col">Название стартапа</th>
+                        <th class="investment-table__cell" colspan="2" scope="colgroup">Транзакция</th>
+                        <th class="investment-table__cell" rowspan="2" scope="col">Статус вознаграждения</th>
+                    </tr>
+                    <tr>
+                        <th class="investment-table__cell" scope="col">Сумма вложения</th>
+                        <th class="investment-table__cell" scope="col">Дата транзакции</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th class="investment-table__cell" scope="row">Свет в пути</th>
+                        <td class="investment-table__cell">1 500 ₽</td>
+                        <td class="investment-table__cell"><time datetime="2026-11-20">20.11.2026</time></td>
+                        <td class="investment-table__cell">Ожидается завершение сбора</td>
+                    </tr>
+                    <tr>
+                        <th class="investment-table__cell" scope="row">Открытая мастерская</th>
+                        <td class="investment-table__cell">800 ₽</td>
+                        <td class="investment-table__cell"><time datetime="2026-11-22">22.11.2026</time></td>
+                        <td class="investment-table__cell">К отправке после запуска</td>
+                    </tr>
+                    <tr>
+                        <th class="investment-table__cell" scope="row">Городские семена</th>
+                        <td class="investment-table__cell">1 200 ₽</td>
+                        <td class="investment-table__cell"><time datetime="2026-11-25">25.11.2026</time></td>
+                        <td class="investment-table__cell">Вознаграждение готовится</td>
+                    </tr>
+                </tbody>
+                <tfoot class="investment-table__summary">
+                    <tr>
+                        <th class="investment-table__cell" colspan="3" scope="row">Всего вложено</th>
+                        <td class="investment-table__cell">3 500 ₽</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
     </main>
 
-    <footer>
-        <p>© 2026 «Общий старт»</p>
+    <footer class="page__footer">
+        © 2026 «Общий старт»
     </footer>
 </body>
 </html>

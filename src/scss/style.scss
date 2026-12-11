@@ -1,0 +1,363 @@
+@use "variables" as v;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    background-color: #f5f2e9;
+    color: #17241d;
+    font: 1rem/1.6 v.$font-family;
+
+    &__content {
+        width: min(100% - 32px, 900px);
+        margin: 32px auto;
+    }
+
+    &__title {
+        margin: 0 0 v.$space;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.15;
+    }
+
+    &__footer {
+        padding: v.$space;
+        background-color: v.$white;
+        text-align: center;
+    }
+}
+
+.site-header {
+    font-family: v.$font-family;
+
+    &__brand {
+        font-size: 24px;
+        font-weight: 700;
+    }
+}
+
+.page .site-header {
+    padding: v.$space;
+    background-color: v.$white;
+}
+
+.page .site-header__brand {
+    margin: 0 0 8px;
+}
+
+.site-nav {
+    &__link {
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+
+        &--current {
+            text-decoration: underline;
+        }
+
+        &:hover {
+            background-color: #e6efe9;
+        }
+    }
+}
+
+.page .site-nav__link {
+    display: inline-block;
+    padding: 4px 8px;
+    color: v.$green;
+}
+
+.hero,
+.steps {
+    padding: v.$space;
+    border-radius: 12px;
+    background-color: v.$white;
+}
+
+.hero {
+    &__title {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.15;
+    }
+
+    &__intro {
+        margin: v.$space 0;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        margin-top: v.$space;
+        border-radius: 12px;
+    }
+}
+
+.steps {
+    margin-top: v.$space;
+
+    &__title {
+        margin: 0;
+    }
+
+    &__list {
+        margin: 8px 0 0;
+        padding-left: 24px;
+    }
+}
+
+.catalog__card {
+    margin-bottom: v.$space;
+}
+
+.project-card {
+    padding: v.$space;
+    border: 1px solid #d6ddd6;
+    border-radius: 12px;
+    background-color: v.$white;
+
+    &__media {
+        position: relative;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: clamp(160px, 42vw, 280px);
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    &__badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background-color: v.$green;
+        color: v.$white;
+        font-weight: 700;
+    }
+
+    &__title {
+        margin: v.$space 0 0;
+    }
+
+    &__progress {
+        display: block;
+        width: 100%;
+        height: 12px;
+        accent-color: v.$green;
+    }
+
+    &__action {
+        margin-top: v.$space;
+    }
+}
+
+.project-page .project {
+    display: block;
+}
+
+.project {
+    &__funding {
+        position: sticky;
+        top: 12px;
+        z-index: 2;
+        margin: v.$space 0;
+    }
+}
+
+.funding {
+    padding: v.$space;
+    background-color: v.$white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.hero__button,
+.project-card__action,
+.funding__button {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: v.$green;
+    color: v.$white;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #163d30;
+    }
+}
+
+.hero__button,
+.project-card__action,
+.funding__button,
+.site-nav__link {
+    &:focus-visible {
+        outline: 2px solid v.$green;
+        outline-offset: 3px;
+    }
+}
+.project {
+    &__image {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    &__description {
+        margin-top: v.$space;
+        padding: v.$space;
+        border-radius: 12px;
+        background-color: v.$white;
+    }
+
+    &__heading {
+        margin: 0;
+    }
+}
+
+.funding {
+    &__title {
+        margin: 0;
+    }
+
+    &__goal {
+        margin: 4px 0 8px;
+    }
+
+    &__progress {
+        width: min(60%, 220px);
+        height: 12px;
+        accent-color: v.$green;
+    }
+
+    &__percent {
+        margin-left: 4px;
+    }
+
+    &__button {
+        display: block;
+        width: fit-content;
+        margin-top: 8px;
+    }
+}
+.investments__table-wrap {
+    overflow-x: auto;
+
+    &:focus-visible {
+        outline: 2px solid v.$green;
+        outline-offset: 3px;
+    }
+}
+
+.investment-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    background-color: v.$white;
+
+    &__caption {
+        padding-bottom: 8px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    &__cell {
+        padding: 10px 12px;
+        border: 1px solid #d6ddd6;
+        text-align: left;
+    }
+
+    &__summary {
+        background-color: #e6efe9;
+    }
+}
+.payment-form {
+    &__group {
+        min-width: 0;
+        margin: 0 0 v.$space;
+        padding: v.$space;
+        border: 1px solid #d6ddd6;
+        border-radius: 12px;
+        background-color: v.$white;
+    }
+
+    &__legend {
+        padding: 0 8px;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    &__label {
+        font-weight: 600;
+    }
+
+    &__control {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 8px 10px;
+        border: 1px solid #76877d;
+        border-radius: 6px;
+        background-color: v.$white;
+        color: inherit;
+        font: inherit;
+        transition: border-color 0.2s ease;
+
+        &:hover {
+            border-color: v.$green;
+        }
+
+        &--multiline {
+            resize: vertical;
+        }
+    }
+
+    &__choice {
+        accent-color: v.$green;
+    }
+
+    &__button {
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 6px;
+        background-color: v.$green;
+        color: v.$white;
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: #163d30;
+        }
+    }
+
+    &__control,
+    &__choice,
+    &__button {
+        &:focus-visible {
+            outline: 2px solid v.$green;
+            outline-offset: 3px;
+        }
+    }
+}
+
+.payment-result {
+    display: none;
+    padding: v.$space;
+    border-radius: 8px;
+    background-color: #e6efe9;
+
+    &:target {
+        display: block;
+    }
+}

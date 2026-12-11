@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "sass": "^1.109.0"
+  },
+  "name": "obshchiy-start",
+  "scripts": {
+    "build:css": "sass --no-source-map src/scss/style.scss src/css/style.css"
+  }
+}
