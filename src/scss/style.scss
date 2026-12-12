@@ -9,6 +9,9 @@
 body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
 }
 
 .page {
@@ -17,8 +20,9 @@ body {
     font: 1rem/1.6 v.$font-family;
 
     &__content {
-        width: min(100% - 32px, 900px);
-        margin: 32px auto;
+        width: calc(100% - 32px);
+        max-width: 900px;
+        margin: 24px auto;
     }
 
     &__title {
@@ -53,6 +57,9 @@ body {
 }
 
 .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     &__link {
         text-decoration: none;
         transition: background-color 0.2s ease;
@@ -68,7 +75,6 @@ body {
 }
 
 .page .site-nav__link {
-    display: inline-block;
     padding: 4px 8px;
     color: v.$green;
 }
@@ -112,8 +118,10 @@ body {
     }
 }
 
-.catalog__card {
-    margin-bottom: v.$space;
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: v.$space;
 }
 
 .project-card {
@@ -148,7 +156,20 @@ body {
     &__title {
         margin: v.$space 0 0;
     }
+    &__funding {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
 
+    &__amounts {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        margin: 0;
+        font-size: 0.875rem;
+    }
     &__progress {
         display: block;
         width: 100%;
@@ -162,15 +183,14 @@ body {
 }
 
 .project-page .project {
-    display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: v.$space;
 }
 
 .project {
     &__funding {
-        position: sticky;
-        top: 12px;
-        z-index: 2;
-        margin: v.$space 0;
+        margin: 0;
     }
 }
 
@@ -282,9 +302,12 @@ body {
     }
 }
 .payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space;
     &__group {
         min-width: 0;
-        margin: 0 0 v.$space;
+        margin: 0;
         padding: v.$space;
         border: 1px solid #d6ddd6;
         border-radius: 12px;
@@ -335,6 +358,7 @@ body {
         font: inherit;
         cursor: pointer;
         transition: background-color 0.2s ease;
+        align-self: flex-start;
 
         &:hover {
             background-color: #163d30;
@@ -360,4 +384,28 @@ body {
     &:target {
         display: block;
     }
+}
+@media (min-width: 768px) {
+  .page__content {
+    width: calc(100% - 48px);
+    margin-block: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page__content {
+    width: calc(100% - 64px);
+    max-width: 1120px;
+    margin-block: 40px;
+  }
+
+  .project-page .project {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .project__funding {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+  }
 }
