@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог — Общий старт</title>
     <link rel="stylesheet" href="src/css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body class="page">
     <header class="site-header">
@@ -22,60 +23,7 @@
 
     <main class="page__content catalog">
         <h1 class="page__title">Каталог проектов</h1>
-        <div class="catalog__grid">
-            <article class="catalog__card project-card">
-                <div class="project-card__media">
-                    <img class="project-card__image" src="images/lantern.jpg"
-                        alt="Походный фонарь с солнечной панелью">
-                </div>
-                <h2 class="project-card__title">Свет в пути</h2>
-                <p>Походный фонарь с солнечной панелью.</p>
-                <div class="project-card__funding">
-                    <p class="project-card__amounts">
-                        <span>Собрано 180 000 ₽</span>
-                        <span>Цель 300 000 ₽</span>
-                    </p>
-                    <progress class="project-card__progress" value="180000" max="300000"
-                              aria-label="Сбор проекта «Свет в пути»"></progress>
-                </div>
-                <a class="project-card__action" href="detail.html">Подробнее о проекте</a>
-            </article>
-
-            <article class="catalog__card project-card">
-                <div class="project-card__media">
-                    <img class="project-card__image" src="images/workshop.jpg"
-                        alt="Верстак с инструментами для ремонта">
-                </div>
-                <h2 class="project-card__title">Открытая мастерская</h2>
-                <p>Инструменты для ремонта вещей.</p>
-                <div class="project-card__funding">
-                    <p class="project-card__amounts">
-                        <span>Собрано 95 000 ₽</span>
-                        <span>Цель 150 000 ₽</span>
-                    </p>
-                    <progress class="project-card__progress" value="95000" max="150000"
-                                aria-label="Сбор проекта «Открытая мастерская»"></progress>
-                </div>
-            </article>
-
-            <article class="catalog__card project-card">
-                <div class="project-card__media">
-                    <img class="project-card__image" src="images/seeds.jpg"
-                        alt="Зелень в горшках на подоконнике">
-                    <span class="project-card__badge">Сбор завершён</span>
-                </div>
-                <h2 class="project-card__title">Городские семена</h2>
-                <p>Наборы для выращивания зелени.</p>
-                <div class="project-card__funding">
-                    <p class="project-card__amounts">
-                        <span>Собрано 80 000 ₽</span>
-                        <span>Цель 80 000 ₽</span>
-                    </p>
-                    <progress class="project-card__progress" value="80000" max="80000"
-                                aria-label="Сбор проекта «Городские семена»"></progress>
-                </div>
-            </article>
-        </div>
+        <div class="catalog__grid" id="catalog-container"></div>
     </main>
 
     <footer class="page__footer">
