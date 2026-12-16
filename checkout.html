@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Перевод средств — Общий старт</title>
     <link rel="stylesheet" href="src/css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body class="page">
     <header class="site-header">
@@ -84,6 +85,67 @@
         <p class="payment-result" id="demo-result">
             Данные прошли проверку. Списание средств не производится.
         </p>
+
+        <section>
+            <h2>Запуск нового проекта</h2>
+
+            <form class="payment-form" id="project-form">
+                <fieldset class="payment-form__group">
+                    <legend class="payment-form__legend">
+                        Данные нового проекта
+                    </legend>
+
+                    <p>
+                        <label class="payment-form__label" for="project-title">
+                            Название проекта
+                        </label>
+                        <input class="payment-form__control"
+                            type="text" id="project-title"
+                            name="title" maxlength="100" required>
+                    </p>
+
+                    <p>
+                        <label class="payment-form__label" for="project-category">
+                            Категория проекта
+                        </label>
+                        <select class="payment-form__control"
+                                id="project-category" name="category" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="Технологии">Технологии</option>
+                            <option value="Социальные проекты">Социальные проекты</option>
+                            <option value="Экология">Экология</option>
+                            <option value="Культура">Культура</option>
+                            <option value="Образование">Образование</option>
+                            <option value="Городская среда">Городская среда</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label class="payment-form__label" for="project-goal">
+                            Цель сбора, ₽
+                        </label>
+                        <input class="payment-form__control"
+                            type="number" id="project-goal"
+                            name="goal" min="1" step="1" required>
+                    </p>
+
+                    <p>
+                        <label class="payment-form__label" for="project-description">
+                            Описание проекта
+                        </label>
+                        <textarea class="payment-form__control payment-form__control--multiline"
+                                id="project-description" name="description"
+                                rows="4" maxlength="300" required></textarea>
+                    </p>
+                </fieldset>
+
+                <button class="payment-form__button" type="submit">
+                    Запустить проект
+                </button>
+            </form>
+
+            <p id="project-result" role="status"></p>
+        </section>
     </main>
 
     <footer class="page__footer">

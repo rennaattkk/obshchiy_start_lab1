@@ -1,6 +1,6 @@
 "use strict";
 
-const projects = [
+const defaultProjects = [
     {
         id: 1,
         title: "Свет в пути",
@@ -164,7 +164,15 @@ const projects = [
         details: { description: "Общественный сад с грядками для жителей." }
     }
 ];
+const savedProjects = localStorage.getItem("projects");
 
+const projects = savedProjects
+    ? JSON.parse(savedProjects)
+    : defaultProjects;
+
+function saveProjects() {
+    localStorage.setItem("projects", JSON.stringify(projects));
+}
 class Project {
     constructor(data) {
         this.id = data.id;
@@ -246,7 +254,13 @@ class Project {
             link.textContent = "Подробнее о проекте";
             card.append(link);
         }
+        const investButton = document.createElement("button");
+        investButton.setAttribute("class", "project-card__action");
+        investButton.setAttribute("type", "button");
+        investButton.dataset.action = "invest";
+        investButton.textContent = "Инвестировать";
 
+        card.append(investButton);
         return card;
     }
 }
@@ -257,7 +271,7 @@ function renderCatalog(items) {
     if (!catalog) {
         return;
     }
-
+    catalog.replaceChildren();
     for (const data of items) {
         const project = new Project(data);
         const card = project.render();
@@ -302,3 +316,73 @@ function analyzeProjects(items) {
 }
 
 analyzeProjects(projects);
+function initProjectForm() {
+    const form = document.querySelector("#project-form");
+
+    if (!form) {
+        return;
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const newProject = {
+            id: Date.now(),
+            title: form.elements.title.value.trim(),
+            category: form.elements.category.value,
+            goal: Number(form.elements.goal.value),
+            collected: 0,
+            investors: 0,
+            hasDetails: false,
+            details: {
+                description: form.elements.description.value.trim(),
+                image: "",
+                imageAlt: ""
+            }
+        };
+
+        projects.push(newProject);
+        saveProjects();
+
+        form.reset();
+
+        document.querySelector("#project-result").textContent =
+            "Проект успешно создан и добавлен в каталог!";
+    });
+}
+
+initProjectForm();
+function initCatalogEvents() {
+    const catalog = document.querySelector("#catalog-container");
+
+    if (!catalog) {
+        return;
+    }
+
+    catalog.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-action="invest"]');
+
+        if (!button) {
+            return;
+        }
+
+        const card = button.closest("[data-id]");
+        const projectId = Number(card.dataset.id);
+
+        const project = projects.find(
+            (item) => item.id === projectId
+        );
+
+        if (!project) {
+            return;
+        }
+
+        project.collected += 1000;
+        project.investors += 1;
+
+        saveProjects();
+        renderCatalog(projects);
+    });
+}
+
+initCatalogEvents();
