@@ -1,0 +1,131 @@
+<script setup>
+import { computed } from 'vue';
+import BaseButton from './BaseButton.vue';
+import ProgressBar from './ProgressBar.vue';
+
+const emit = defineEmits(['invest']);
+
+const props = defineProps({
+    title: { type: String, required: true },
+    category: { type: String, required: true },
+    goalAmount: { type: Number, required: true },
+    currentAmount: { type: Number, required: true },
+    backersCount: { type: Number, required: true },
+    isCompleted: { type: Boolean, required: true },
+
+    description: { type: String, default: '' },
+    imageUrl: { type: String, default: '' },
+    imageAlt: { type: String, default: '' }
+});
+
+const progressPercent = computed(() => {
+    return props.goalAmount > 0
+        ? Math.min(100, props.currentAmount / props.goalAmount * 100)
+        : 0;
+});
+
+function formatMoney(value) {
+    return value.toLocaleString('ru-RU') + ' ₽';
+}
+</script>
+
+<template>
+    <article
+        class="project-card"
+        :class="{ 'project-card_completed': isCompleted }"
+    >
+        <img
+            v-if="imageUrl"
+            class="project-card__image"
+            :src="imageUrl"
+            :alt="imageAlt"
+        />
+
+        <span
+            v-if="isCompleted"
+            class="project-card__badge"
+        >
+            Сбор завершён
+        </span>
+
+        <h2>{{ title }}</h2>
+
+        <p class="project-card__category">
+            {{ category }}
+        </p>
+
+        <p>{{ description }}</p>
+
+        <div class="project-card__amounts">
+            <span>Собрано {{ formatMoney(currentAmount) }}</span>
+            <span>Цель {{ formatMoney(goalAmount) }}</span>
+        </div>
+
+        <ProgressBar :progress-percent="progressPercent" />
+
+        <p>Инвесторов: {{ backersCount }}</p>
+
+        <BaseButton
+        :disabled="isCompleted"
+        @click="emit('invest')"
+        >
+        Инвестировать
+        </BaseButton>
+    </article>
+</template>
+
+<style lang="scss" scoped>
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: white;
+    padding: 16px;
+    border: 1px solid #deded5;
+    border-radius: 12px;
+
+    h2, p {
+        margin: 0;
+    }
+
+    &__image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    &__category {
+        color: #64736a;
+        font-size: 14px;
+    }
+
+    &__amounts {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    &__badge {
+    position: static;
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #205443;
+    color: white;
+    font-size: 13px;
+    }
+
+    &_completed {
+        border-color: #205443;
+    }
+
+    .base-button {
+        align-self: flex-start;
+        margin-top: auto;
+    }
+}
+</style>
