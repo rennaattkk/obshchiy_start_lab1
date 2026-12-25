@@ -59,7 +59,17 @@ function formatMoney(value) {
             Сбор завершён
         </span>
 
-        <h2>{{ title }}</h2>
+        <h2>
+            <RouterLink
+                class="project-card__link"
+                :to="{
+                    name: 'detail',
+                    params: { id: id }
+                }"
+            >
+                {{ title }}
+            </RouterLink>
+        </h2>
 
         <p class="project-card__category">
             {{ category }}
@@ -159,5 +169,14 @@ function formatMoney(value) {
     &:hover {
         background: #e6eee8;
     }
+}
+.project-card__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-card__link:hover {
+    color: #205443;
+    text-decoration: underline;
 }
 </style>

@@ -1,44 +1,59 @@
 <template>
     <header class="app-header">
-        <a class="app-header__logo" href="#home">
+
+        <RouterLink class="app-header__logo" to="/">
             Общий старт
-        </a>
+        </RouterLink>
 
         <nav class="app-header__nav">
-            <a href="#home">Главная</a>
-            <a href="#catalog">Каталог</a>
-            <a href="#detail">О проекте</a>
-            <a href="#collection">Мои инвестиции</a>
-            <a href="#checkout">Перевод средств</a>
+            <RouterLink to="/">Главная</RouterLink>
+
+            <RouterLink to="/catalog">
+                Каталог
+            </RouterLink>
+
+            <RouterLink to="/about">
+                О проекте
+            </RouterLink>
+
+            <RouterLink to="/collection">
+                Мои инвестиции
+            </RouterLink>
+
+            <RouterLink to="/checkout">
+                Перевод средств
+            </RouterLink>
         </nav>
-            <div class="app-header__stats">
-                <span>
-                    Инвестировано:
-                    {{ totalInvestment.toLocaleString('ru-RU') }} ₽
-                </span>
 
-                <span>Переводов: {{ investmentCount }}</span>
+        <div class="app-header__stats">
+            <span>
+                Инвестировано:
+                {{ totalInvestment.toLocaleString('ru-RU') }} ₽
+            </span>
 
-                <span>Отслеживаемых: {{ bookmarksCount }}</span>
-            </div>
+            <span>
+                Переводов: {{ investmentCount }}
+            </span>
+
+            <span>
+                Отслеживаемых: {{ bookmarksCount }}
+            </span>
+        </div>
+
     </header>
 </template>
 
 <script setup>
-defineProps({
-    totalInvestment: {
-        type: Number,
-        default: 0
-    },
-    investmentCount: {
-        type: Number,
-        default: 0
-    },
-    bookmarksCount: {
-        type: Number,
-        default: 0
-    }
-});
+import { storeToRefs } from 'pinia';
+import { useInvestmentsStore } from '../stores/collection.js';
+
+const investmentsStore = useInvestmentsStore();
+
+const {
+    totalInvestment,
+    investmentCount,
+    bookmarksCount
+} = storeToRefs(investmentsStore);
 </script>
 
 <style lang="scss" scoped>
@@ -77,5 +92,11 @@ defineProps({
             }
         }
     }
+}
+.app-header__nav .router-link-exact-active {
+    font-weight: 700;
+    color: #205443;
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 </style>
