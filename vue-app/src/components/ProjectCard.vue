@@ -3,7 +3,10 @@ import { computed } from 'vue';
 import BaseButton from './BaseButton.vue';
 import ProgressBar from './ProgressBar.vue';
 
-const emit = defineEmits(['invest']);
+const emit = defineEmits([
+    'back-project',
+    'toggle-bookmark'
+]);
 
 const props = defineProps({
     title: { type: String, required: true },
@@ -15,7 +18,15 @@ const props = defineProps({
 
     description: { type: String, default: '' },
     imageUrl: { type: String, default: '' },
-    imageAlt: { type: String, default: '' }
+    imageAlt: { type: String, default: '' },
+    id: {
+        type: Number,
+        required: true
+    },
+    isBookmarked: {
+        type: Boolean,
+        default: false
+    },
 });
 
 const progressPercent = computed(() => {
@@ -66,11 +77,19 @@ function formatMoney(value) {
         <p>Инвесторов: {{ backersCount }}</p>
 
         <BaseButton
-        :disabled="isCompleted"
-        @click="emit('invest')"
+            :disabled="isCompleted"
+            @click="emit('back-project', id)"
         >
-        Инвестировать
+            Инвестировать
         </BaseButton>
+
+        <button
+            type="button"
+            class="project-card__bookmark"
+            @click.stop="emit('toggle-bookmark', id)"
+        >
+            {{ isBookmarked ? 'В отслеживаемых ✓' : 'Отслеживать' }}
+        </button>
     </article>
 </template>
 
@@ -126,6 +145,19 @@ function formatMoney(value) {
     .base-button {
         align-self: flex-start;
         margin-top: auto;
+    }
+}
+.project-card__bookmark {
+    padding: 10px 16px;
+    background: white;
+    color: #205443;
+    border: 1px solid #205443;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        background: #e6eee8;
     }
 }
 </style>

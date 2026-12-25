@@ -11,13 +11,49 @@
             <a href="#collection">Мои инвестиции</a>
             <a href="#checkout">Перевод средств</a>
         </nav>
+            <div class="app-header__stats">
+                <span>
+                    Инвестировано:
+                    {{ totalInvestment.toLocaleString('ru-RU') }} ₽
+                </span>
+
+                <span>Переводов: {{ investmentCount }}</span>
+
+                <span>Отслеживаемых: {{ bookmarksCount }}</span>
+            </div>
     </header>
 </template>
+
+<script setup>
+defineProps({
+    totalInvestment: {
+        type: Number,
+        default: 0
+    },
+    investmentCount: {
+        type: Number,
+        default: 0
+    },
+    bookmarksCount: {
+        type: Number,
+        default: 0
+    }
+});
+</script>
 
 <style lang="scss" scoped>
 .app-header {
     background: white;
     padding: 20px;
+
+.app-header__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 16px;
+    color: #205443;
+    font-weight: 500;
+}
 
     &__logo {
         font-size: 24px;
